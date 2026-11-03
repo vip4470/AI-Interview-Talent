@@ -3,7 +3,7 @@ import { Calculator, Camera, Code, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 
-import hero from "@/assets/hero.avif";
+import hero from "@/assets/interview_action_illustration.png";
 import { NeonGradientCard } from "@/components/magicui/neon-gradient-card.jsx";
 import { RainbowButton } from "@/components/magicui/rainbow-button.jsx";
 
@@ -58,7 +58,7 @@ export default function Hero() {
               loading="lazy"
               src={hero}
               alt="InterviewTalent Hero"
-              className="rounded-xl shadow-2xl  "
+              className="w-full max-w-4xl rounded-xl shadow-2xl"
             />
           </NeonGradientCard>
         </div>

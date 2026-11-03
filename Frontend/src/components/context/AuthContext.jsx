@@ -61,7 +61,7 @@ export const AuthProvider = ({ children }) => {
       navigate("/login");
     } catch (error) {
       setLoading(false);
-      toast.error(error.message);
+      toast.error(error.response?.data?.message || error.message);
     }
   };
 

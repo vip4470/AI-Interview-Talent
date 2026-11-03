@@ -4,8 +4,8 @@
     "description": "",
     "main": "index.js",
     "scripts": {
-        "server": "node -r dotenv/config src/index.js",
-        "dev": "nodemon -r dotenv/config src/index.js",
+        "server": "node src/index.js",
+        "dev": "nodemon src/index.js",
         "test": "echo \"Error: no test specified\" && exit 1"
     },
     "keywords": [],
@@ -13,6 +13,7 @@
     "license": "ISC",
     "type": "module",
     "dependencies": {
+        "@auth0/nextjs-auth0": "^4.32.1",
         "axios": "^1.11.0",
         "bcrypt": "^6.0.0",
         "cookie-parser": "^1.4.7",
@@ -24,11 +25,11 @@
         "joi": "^18.0.0",
         "jsonwebtoken": "^9.0.2",
         "mongoose": "^8.17.0",
-        "nodemailer": "^7.0.6",
+        "nodemailer": "^10.1.2",
         "passport": "^0.7.0",
         "passport-github2": "^0.1.12"
     },
     "devDependencies": {
-        "nodemon": "^3.1.10"
+        "nodemon": "^1.14.10"
     }
 }

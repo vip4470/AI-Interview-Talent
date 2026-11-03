@@ -86,26 +86,38 @@ const interviewGetQuestions = asyncHandler(async (req, res) => {
       ${promptContext}
       ${exclusionContext}
 
-      RETURN FORMAT: Strict JSON Array.
-      [
-        {
-          "number": 1,
-          "question": "string",
-          "timer": 180,
-          "tips": { "Hint": "text" }
-        }
-      ]
+      RETURN FORMAT: Strict JSON object with a "questions" array.
+      {
+        "questions": [
+          {
+            "number": 1,
+            "question": "string",
+            "timer": 180,
+            "tips": { "Hint": "text" }
+          }
+        ]
+      }
     `;
 
     const groqResponse = await groqHamdlerAI({
       messages: [{ role: "user", content: finalPrompt }],
     });
 
-    const parsedQuestions = safeJsonParse(groqResponse);
+    const responseData = safeJsonParse(groqResponse);
+    const parsedQuestions = Array.isArray(responseData)
+      ? responseData
+      : responseData.questions;
+    if (!Array.isArray(parsedQuestions) || parsedQuestions.length === 0) {
+      throw new appError(502, "AI service returned no interview questions");
+    }
+
     res.status(201).json(new appResponse(201, parsedQuestions, "AI data stored"));
     
   } catch (error) {
-    throw new appError(401, error.message);
+    throw new appError(
+      error.statusCode || 500,
+      error.message || "Failed to generate interview questions"
+    );
   }
 });
 

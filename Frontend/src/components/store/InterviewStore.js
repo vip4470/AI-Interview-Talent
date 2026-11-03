@@ -5,7 +5,7 @@ export const interviewStore = create((set, get) => ({
   details: null,
   loading: false,
   questions: [],
-  error: false,
+  error: null,
   transcriptsAnswers: [], // stores { questionNumber, answer, emotionalData }
   interviewData: {},
   interviewFeedback: {},
@@ -15,17 +15,27 @@ export const interviewStore = create((set, get) => ({
   },
 
   getQuestions: async (details) => {
+    set({ loading: true, error: null, questions: [] });
     try {
-      set({ loading: true });
       const res = await api.post("/api/v1/interview/getquestions", details);
       const parsedQuestions = res.data?.data || [];
+      if (!Array.isArray(parsedQuestions) || parsedQuestions.length === 0) {
+        throw new Error("The AI service returned no interview questions.");
+      }
+
       set({
         questions: parsedQuestions,
-        loading: false,
         details,
       });
     } catch (error) {
-      set({ error: error.response?.data?.message, loading: false });
+      const message =
+        error.response?.data?.message ||
+        error.message ||
+        "Failed to generate interview questions.";
+      set({ error: message });
+      throw new Error(message);
+    } finally {
+      set({ loading: false });
     }
   },
 

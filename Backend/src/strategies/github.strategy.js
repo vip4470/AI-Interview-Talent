@@ -9,7 +9,7 @@ passport.use(
       callbackURL:
         process.env.NODE_ENV === "production"
           ? "https://interviewtalent.onrender.com/api/v1/users/auth/github/callback"
-          : "http://localhost:8000/api/v1/users/auth/github/callback",
+          : "http://localhost:5000/api/v1/users/auth/github/callback",
       scope: ["user:email"],
     },
     async (accessToken, refreshToken, profile, done) => {

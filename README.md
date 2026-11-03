@@ -1,157 +1,134 @@
-# 🎯 Interview Talent — AI-powered interview preparation platform
+# Interview Talent
 
-## 🌟 Project Overview
+Interview Talent is a web application for preparing for technical interviews. It brings practice interviews, aptitude questions, voice-based interview sessions, resume creation, and developer profile integrations together in one place.
 
-**Interview Talent** is a full-stack web application designed to revolutionize interview preparation for tech professionals. Unlike traditional fragmented methods, this platform offers a **holistic and integrated solution**—combining AI-driven mock interviews, real-time feedback on communication, non-verbal cues, and technical skills.
+## Features
 
-Whether you're brushing up on coding challenges or refining your soft skills, **Interview Talent** helps you build confidence and perform your best in real-world interviews.
+- Practice technical interviews with AI-generated questions and review your results.
+- Take aptitude quizzes across topics and view your results.
+- Run voice interview sessions using Vapi.
+- Create and export resumes.
+- View GitHub and LeetCode profile information.
+- Create an account, sign in, and connect a GitHub account.
 
-> 🔧 Built as a **monorepo** with both the client-side (React) and server-side (Node.js) codebases.
+## Tech stack
 
----
+| Area | Technologies |
+| --- | --- |
+| Frontend | React, Vite, Tailwind CSS, Radix UI |
+| Backend | Node.js, Express, Mongoose |
+| Database | MongoDB |
+| AI | Groq API |
+| Integrations | GitHub OAuth, Vapi |
 
-## ✨ Key Features
+## Project structure
 
-- **🤖 AI-Based Mock Interviews**
-  Simulate realistic interviews with dynamically generated questions using the **OpenAI API**.
-
-- **🎥 Multi-Modal Feedback**
-  Get real-time insights into your **verbal** and **non-verbal** communication.
-
-- **🗣️ Verbal Analysis**
-
-  - Transcription via **Google Cloud Speech-to-Text**
-  - Clarity and content evaluation using AI models
-
-- **😐 Non-Verbal Analysis**
-
-  - Analyze facial expressions and emotional state via **face-api.js (TensorFlow\.js)**
-
-- **🧰 Integrated Toolkit**
-  Centralized dashboard with everything needed for comprehensive preparation.
-
-- **📄 Resume Builder**
-  Create **ATS-friendly resumes** with professional PDF exports.
-
-- **🔗 Profile Integration**
-  Connect your **LeetCode** and **GitHub** profiles to showcase your journey.
-
-- **💻 Real-time Code Editor**
-  Practice coding challenges directly in the browser.
-
-- **🎨 User-Centric UI**
-  Built with a consistent **dark theme** using **Tailwind CSS** and **Shadcn UI** components.
-
----
-
-## 🚀 Technology Stack
-
-### 🧠 Frontend
-
-| Technology         | Purpose                         |
-| ------------------ | ------------------------------- |
-| **React.js**       | Frontend framework              |
-| **Tailwind CSS**   | Utility-first styling           |
-| **Shadcn UI**      | UI components                   |
-| **Redux Toolkit**  | State management                |
-| **react-pdf**      | Resume PDF generation           |
-| **Web Speech API** | Real-time transcription         |
-| **face-api.js**    | Facial recognition and analysis |
-
-### 🛠 Backend
-
-| Technology        | Purpose                        |
-| ----------------- | ------------------------------ |
-| **Node.js**       | Backend runtime                |
-| **Express.js**    | Web framework                  |
-| **MongoDB Atlas** | Cloud-based NoSQL database     |
-| **Mongoose**      | ODM for MongoDB                |
-| **Auth0**         | Authentication & Authorization |
-
-### 🌐 APIs & Integrations
-
-| Service                         | Usage                             |
-| ------------------------------- | --------------------------------- |
-| **OpenAI API**                  | AI question generation & analysis |
-| **Google Cloud Speech-to-Text** | Audio transcription               |
-| **GitHub REST API**             | Profile data integration          |
-| **LeetCode GraphQL API**        | Coding profile integration        |
-
----
-
-## ⚙️ Getting Started
-
-### ✅ Prerequisites
-
-Ensure you have the following installed:
-
-- **Node.js** (v18+)
-- **MongoDB Atlas** account
-- **Auth0** account
-- **Git**
-
----
-
-### 📦 Installation & Setup
-
-#### 1. Clone the Repository
-
-```bash
-git clone https://github.com/<your-username>/Interview-Talent.git
-cd Interview-Talent
+```text
+InterviewTalent/
+├── Backend/     # Express API and MongoDB models
+└── Frontend/    # React web application
 ```
 
----
+## Prerequisites
 
-#### 2. Frontend Setup
+- Node.js 18 or later and npm
+- MongoDB connection string
+- Groq API key
+- GitHub OAuth credentials for GitHub sign-in and profile connection
+- Vapi public key and assistant ID for voice interviews
+
+## Run locally
+
+### 1. Install dependencies
 
 ```bash
-cd client
+cd Backend
 npm install
-npm run dev
-```
 
-> The frontend should now be running at: [http://localhost:5173](http://localhost:5173)
-
----
-
-#### 3. Backend Setup
-
-```bash
-cd ../server
+cd ../Frontend
 npm install
-touch .env
 ```
 
-Add the following variables to your `.env` file:
+### 2. Configure the backend
+
+Create `Backend/.env`:
 
 ```env
 PORT=5000
-MONGODB_URI=your_mongodb_atlas_connection_string_here
-AUTH0_AUDIENCE=your_auth0_api_identifier_here
-AUTH0_ISSUER_BASE_URL=https://your-auth0-domain.auth0.com/
+NODE_ENV=development
+MONGODB_URI=mongodb://127.0.0.1:27017/interviewtalent
+GROQ_API_KEY=your_groq_api_key
+ACCESS_TOKEN_SECRET=replace_with_a_long_random_secret
+REFRESH_TOKEN_SECRET=replace_with_a_different_long_random_secret
+GITHUB_CLIENT_ID=your_github_oauth_client_id
+GITHUB_CLIENT_SECRET=your_github_oauth_client_secret
+SESSION_SECRET=replace_with_a_long_random_secret
 ```
 
-Run the backend server:
+The backend also accepts `MONGO_DB_URI` as an alternative to `MONGODB_URI`. Configure GitHub OAuth credentials to use GitHub authentication. Set up a GitHub OAuth application with this local callback URL:
+
+```text
+http://localhost:5000/api/v1/users/auth/github/callback
+```
+
+### 3. Configure the frontend
+
+Create `Frontend/.env`:
+
+```env
+VITE_BACKEND_URL=http://localhost:5000/
+VITE_VAPI_API=your_vapi_public_key
+VITE_ASSISTANT_ID=your_vapi_assistant_id
+```
+
+The Vapi settings are needed for voice interview features. Keep secrets private, and do not commit either `.env` file.
+
+### 4. Start the applications
+
+In one terminal:
 
 ```bash
+cd Backend
 npm run dev
 ```
 
-> Your backend will run at: [http://localhost:5000](http://localhost:5000)
+In another terminal:
 
----
+```bash
+cd Frontend
+npm run dev
+```
 
-## 🤝 Contribution
+The frontend is available at [http://localhost:5173](http://localhost:5173), and the backend runs at [http://localhost:5000](http://localhost:5000).
 
-We welcome all contributions!
-If you have suggestions for features, improvements, or bug fixes:
+## Available scripts
 
-- Open an issue
-- Submit a pull request
+### Backend
 
----
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the API with Nodemon |
+| `npm run server` | Start the API with Node.js |
 
-## 📜 License
+### Frontend
 
-This project is licensed under the **MIT License**.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Create a production build |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run ESLint |
+
+## API routes
+
+The backend exposes these route groups under `/api/v1`:
+
+- `/users/auth` — account and authentication endpoints
+- `/interview` — interview practice
+- `/aptitude` — aptitude practice
+- `/resume` — resume features
+- `/github` — GitHub integration
+
+## Contributing
+
+Contributions are welcome. Open an issue to discuss a change or submit a pull request with a clear description of what it addresses.

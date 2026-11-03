@@ -22,7 +22,7 @@ import {
 import { Switch } from "../components/ui/switch";
 
 import { Badge } from "../components/ui/badge";
-import { useState, useRef, useEffect, useContext } from "react";
+import { useState, useRef, useEffect } from "react";
 import {
   Select,
   SelectContent,
@@ -47,7 +47,7 @@ export default function Interview() {
     isResumeAnalysis: false,
   });
 
-  const { setDetails, getQuestions, loading, error } = interviewStore();
+  const { setDetails, getQuestions, loading } = interviewStore();
 
   const interviews = [
     {
@@ -472,18 +472,12 @@ export default function Interview() {
                       interviewDetails.JobRole === "Not selected")
                   }
                   onClick={async () => {
-                    setDetails(interviewDetails);
-                    await getQuestions(interviewDetails);
-
-                    const { error, loading } = interviewStore.getState(); // read latest state
-
-                    if (error) {
-                      toast.error(error);
-                      navigate("/interview");
-                      return;
-                    }
-                    if (!loading) {
+                    try {
+                      setDetails(interviewDetails);
+                      await getQuestions(interviewDetails);
                       navigate("/interview/section");
+                    } catch (error) {
+                      toast.error(error.message || "Failed to start interview");
                     }
                   }}
                 >

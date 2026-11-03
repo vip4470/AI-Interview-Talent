@@ -188,11 +188,11 @@ export default function Login() {
                   className="flex items-center justify-center gap-2 border-2 rounded-md p-2 w-full cursor-pointer bg-background text-foreground hover:bg-background hover:text-foreground"
                   onClick={() =>
                     (window.location.href =
-                      import.meta.env.VITE_ENV === "production"
+                      import.meta.env.PROD
                         ? `${
                             import.meta.env.VITE_BACKEND_URL
                           }/api/v1/users/auth/github`
-                        : "http://localhost:8000/api/v1/users/auth/github")
+                        : "http://localhost:5000/api/v1/users/auth/github")
                   }
                 >
                   <Github /> GitHub

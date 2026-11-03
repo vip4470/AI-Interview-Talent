@@ -12,6 +12,10 @@ import session from "express-session";
 
 const app = express();
 
+app.get("/", (_req, res) => {
+  res.send("InterviewTalent backend is running");
+});
+
 const allowedOrigins =
   process.env.NODE_ENV === "production"
     ? "https://interview-talent-5abh.vercel.app"

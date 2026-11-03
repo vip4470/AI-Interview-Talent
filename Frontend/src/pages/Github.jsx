@@ -95,9 +95,9 @@ export default function Github() {
             <Button
               onClick={() => {
                 const baseUrl =
-                  import.meta.env.VITE_ENV === "production"
+                  import.meta.env.PROD
                     ? import.meta.env.VITE_BACKEND_URL
-                    : "http://localhost:8000/";
+                    : "http://localhost:5000/";
 
                 window.location.href = `${baseUrl}api/v1/users/auth/github/connect/callback`;
               }}

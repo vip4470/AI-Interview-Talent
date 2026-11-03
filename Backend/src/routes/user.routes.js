@@ -20,7 +20,7 @@ const router = Router();
 
 router.route("/register").post(registerUser);
 router.route("/login").post(loginUser);
-router.route("/logout").post(verifyJWT, logoutUser);
+router.route("/logout").post(logoutUser);
 router.route("/send-otp").post(forgetPasswordSendOTP)
 router.route("/verify-otp").post(forgetPasswordVerifyOTP)
 router.route("/reset-password").post(forgetPasswordReset)

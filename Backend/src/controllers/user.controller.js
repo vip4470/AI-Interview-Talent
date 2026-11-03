@@ -162,14 +162,38 @@ const loginUser = asyncHandler(async (req, res) => {
 });
 
 const logoutUser = asyncHandler(async (req, res) => {
-  await User.findByIdAndUpdate(
-    req.user._id,
-    { $set: { refreshToken: null } },
-    { new: true }
-  );
+  const accessToken =
+    req.cookies?.accessToken ||
+    req.header("Authorization")?.replace("Bearer ", "");
+
+  if (accessToken) {
+    try {
+      const decodedInfo = jwt.verify(
+        accessToken,
+        process.env.ACCESS_TOKEN_SECRET,
+        { ignoreExpiration: true }
+      );
+
+      await User.findByIdAndUpdate(decodedInfo._id, {
+        $set: { refreshToken: null },
+      });
+    } catch (error) {
+      if (!(error instanceof jwt.JsonWebTokenError)) {
+        throw error;
+      }
+    }
+  }
+
+  const cookieOptions = {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: process.env.NODE_ENV === "production" ? "none" : "strict",
+  };
+
   res
     .status(200)
-    .clearCookie("accessToken", { httpOnly: true, secure: true })
+    .clearCookie("accessToken", cookieOptions)
+    .clearCookie("refreshToken", cookieOptions)
     .json(new appResponse(200, {}, "User Logged Out"));
 });
 
